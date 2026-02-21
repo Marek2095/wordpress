@@ -1,0 +1,93 @@
+<html>
+    <style>
+
+        .elementor-element-b6148b4 {
+            position: fixed;
+            top: 850px; /* Posición inicial */
+            right: -170px;
+            z-index: 1000;
+            transition: top 0.3s ease-in-out; /* Movimiento más fluido */
+        }
+        
+        .elementor-element-b6148b4.scrolling {
+            top: auto;
+            bottom: 20px; /* Desplazamiento dinámico */
+            right: -170px;
+        }
+        
+        .elementor-element-b6148b4.fixed {
+            top: 220px !important; /* Se mantiene fijo en la parte superior */
+            right: -170px;
+        }
+        
+        @media (max-width: 768px) {
+            .elementor-element-b6148b4 {
+                display: none !important;
+            }
+        }
+        
+        .elementor-button {
+            padding: 8px 16px !important; /* Espacio interno */
+            letter-spacing: 1px !important; /* Espaciado entre letras */
+            line-height: 1.4 !important; /* Espacio entre líneas */
+            min-width: unset !important;  /* Ancho mínimo */
+            text-align: left !important; /* Alinea el texto a la izquierda */
+            display: flex !important; /* Permite ajustar icono y texto */
+            justify-content: flex-start !important; /* Alinea el contenido a la izquierda */
+            align-items: center !important; /* Asegura que el texto e icono estén alineados */
+            width: 50px !important;
+            overflow: hidden !important;
+            transition: width 0.3s ease-in-out, transform 0.3s ease-in-out !important;
+            position: relative;
+            right: 0;
+        }
+        
+        .elementor-button .elementor-button-text {
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out, transform 0.3s ease-in-out !important;
+            white-space: nowrap !important;
+            position: absolute;
+            left: 50px; /* Posición inicial del texto */
+            transform: translateX(-100%);
+        }
+        
+        .elementor-button:hover {
+            width: 170px !important; /* Expande el botón */
+            transform: translateX(-120px); /* Lo mueve hacia la izquierda */
+        }
+        
+        .elementor-button:hover .elementor-button-text {
+            opacity: 1 !important;
+            transform: translateX(0); /* Mueve el texto a la posición visible */
+        }
+        </style>
+        
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const sidebar = document.querySelector(".elementor-element-b6148b4");
+            if (!sidebar) return;
+        
+            const initialTop = sidebar.getBoundingClientRect().top + window.scrollY; // Mejora precisión
+            const fixedTriggerPoint = 300; // Ajusta este valor para determinar cuándo se fija
+        
+            function updateSidebarPosition() {
+                const scrollY = window.scrollY;
+        
+                if (scrollY < fixedTriggerPoint) {
+                    // Movimiento dinámico con el scroll
+                    const newTop = Math.max(20, initialTop - scrollY);
+                    sidebar.style.top = `${newTop}px`;
+                    sidebar.classList.remove("fixed");
+                    sidebar.classList.add("scrolling");
+                } else {
+                    // Se fija en la parte superior
+                    sidebar.style.top = "20px";
+                    sidebar.classList.remove("scrolling");
+                    sidebar.classList.add("fixed");
+                }
+            }
+        
+            window.addEventListener("scroll", () => requestAnimationFrame(updateSidebarPosition));
+        });
+        </script>
+</html>

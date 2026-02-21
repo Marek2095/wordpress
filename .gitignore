@@ -1,0 +1,9 @@
+.DS_Store
+**/.DS_Store
+
+# WordPress / backups pesados
+**/wp-content/ai1wm-backups/
+**/*.wpress
+**/*.tar.gz
+**/*.zip
+**/*.sql

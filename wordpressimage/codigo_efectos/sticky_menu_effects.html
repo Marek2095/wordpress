@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let lastScrollTop = 0;
+            const header = document.querySelector("#ast-desktop-header");
+            const brandingContainer = document.querySelector(".site-branding"); // Selecciona el contenedor del logo
+        
+            window.addEventListener("scroll", function () {
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+                if (scrollTop > lastScrollTop) {
+                    // Usuario baja -> Oculta encabezado y reduce logo
+                    header.classList.add("header-hidden");
+                    header.classList.add("scrolled");
+                } else {
+                    // Usuario sube -> Muestra encabezado y vuelve a tamaño normal
+                    header.classList.remove("header-hidden");
+                    header.classList.remove("scrolled");
+                }
+        
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // Evita valores negativos
+            });
+        });
+        </script>
+        
+        <style>
+        #ast-desktop-header {
+            position: fixed;        /* Fija el encabezado */
+            top: 0;                 /* Queda pegado a la parte superior */
+            left: 0;                /* Alineado al borde izquierdo */
+            width: 100%;            /* Ocupa todo el ancho de la página */
+            z-index: 1000;          /* Asegura que esté por encima de otros elementos */
+            background: #fff;       /* Fondo blanco para el encabezado */
+            transition: transform 0.4s ease, opacity 0.4s ease; /* Transición suave */
+        }
+            
+        /* Ajustar el tamaño de cada caja de opción del submenú */
+        .main-header-menu .sub-menu .menu-item {  
+            line-height: 2.3; /* Ajusta la altura del texto */
+        }
+            
+        .main-header-menu .sub-menu .menu-item a {
+            font-size: 13px !important; /* Ajusta el tamaño de la letra */
+        }
+            
+        /* Clase para ocultar el encabezado cuando se hace scroll hacia abajo */
+        #ast-desktop-header.header-hidden {
+            transform: translateY(-100%); /* Mueve el encabezado fuera de la pantalla */
+            opacity: 0;                   /* Hace el encabezado invisible */
+            pointer-events: none;         /* Desactiva los clics cuando está oculto */
+        }
+            
+        .site-branding {
+            transition: transform 0.3s ease-in-out; /* Transición suave para el contenedor del logo */
+        }
+            
+        #ast-desktop-header.scrolled .site-branding {
+            transform: scale(0.8) !important; /* Reduce el tamaño a 80% */
+        }
+        
+        /* Opcional: Ajustar la imagen del logo dentro del contenedor */
+        #ast-desktop-header.scrolled .site-branding .custom-logo {
+            width: 100%; /* Asegura que la imagen se ajuste al contenedor reducido */
+            height: auto; /* Mantiene la proporción de la imagen */
+        }
+            
+        @media (min-width: 922px) {
+            .main-header-menu .menu-item .sub-menu .menu-link:hover {
+                background: rgba(7,152,242) !important;
+                transition: background 0.3s ease-in-out;
+            }
+        }
+        
+        @media (max-width: 921px) {
+            .ast-mobile-header-wrap .main-header-menu .menu-item .sub-menu .menu-link:hover {
+                background: rgba(7,152,242) !important; /* Misma tonalidad en móvil */
+                transition: background 0.3s ease-in-out;
+            }
+        }
+            
+        </style>
+</body>
+</html>
